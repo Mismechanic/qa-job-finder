@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Job Finder - Знайдіть ідеальну вакансію QA</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-bug text-blue-600 text-2xl"></i>
+                    <h1 class="text-xl font-bold text-gray-900">QA Job Finder</h1>
+                </div>
+                <div class="flex space-x-6">
+                    <button class="text-gray-600 hover:text-blue-600 transition">Пошук вакансій</button>
+                    <button class="text-gray-600 hover:text-blue-600 transition">Завантажити резюме</button>
+                    <button class="text-gray-600 hover:text-blue-600 transition">Про нас</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-pink-600 to-purple-600 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-4">Знайдіть свою ідеальну QA вакансію</h2>
+            <p class="text-xl mb-8">Автоматичний пошук вакансій на основі вашого резюме або перегляд усіх доступних пропозицій</p>
+            
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <button id="searchWithoutResume" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                    <i class="fas fa-search mr-2"></i>Пошук вакансій без резюме
+                </button>
+                <button id="uploadResume" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition">
+                    <i class="fas fa-upload mr-2"></i>Завантажити резюме
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Upload Section (Hidden by default) -->
+        <section id="uploadSection" class="hidden mb-8">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-2xl font-bold mb-4">Завантажте ваше резюме</h3>
+                <p class="text-gray-600 mb-6">Підтримувані формати: PDF, DOC, DOCX</p>
+                
+                <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-400 transition">
+                    <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                    <p class="text-gray-600 mb-4">Перетягніть файл сюди або оберіть для завантаження</p>
+                    <input type="file" id="resumeInput" accept=".pdf,.doc,.docx" class="hidden">
+                    <button id="chooseFile" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+                        Оберіть файл
+                    </button>
+                </div>
+                
+                <div id="fileInfo" class="hidden mt-4 p-4 bg-green-50 border border-green-200 rounded-lg">
+                    <p class="text-green-800"><i class="fas fa-check-circle mr-2"></i>Файл завантажено: <span id="fileName"></span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Results Section -->
+        <section id="resultsSection" class="hidden">
+            <div class="mb-6">
+                <h3 class="text-2xl font-bold mb-4">Знайдені вакансії</h3>
+                
+                <!-- Extended Filters -->
+                <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Search by Title -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Пошук за назвою</label>
+                            <input type="text" id="searchTitle" placeholder="QA Engineer, Manual..." 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        
+                        <!-- Salary Filter -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Зарплата</label>
+                            <select id="salaryFilter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="">Всі зарплати</option>
+                                <option value="0-1000">До $1000</option>
+                                <option value="1000-2000">$1000-2000</option>
+                                <option value="2000-3000">$2000-3000</option>
+                                <option value="3000+">$3000+</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Source Filter -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Джерело</label>
+                            <select id="sourceFilter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="">Всі джерела</option>
+                                <option value="Dou.ua">Dou.ua</option>
+                                <option value="Djinni.co">Djinni.co</option>
+                                <option value="Work.ua">Work.ua</option>
+                                <option value="Robota.ua">Robota.ua</option>
+                                <option value="Jobs.ua">Jobs.ua</option>
+                                <option value="LinkedIn">LinkedIn</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Location Filter -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Місто</label>
+                            <select id="locationFilter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="">Всі міста</option>
+                                <option value="Київ">Київ</option>
+                                <option value="Львів">Львів</option>
+                                <option value="Харків">Харків</option>
+                                <option value="Одеса">Одеса</option>
+                                <option value="Дніпро">Дніпро</option>
+                                <option value="Запоріжжя">Запоріжжя</option>
+                                <option value="Вінниця">Вінниця</option>
+                                <option value="Івано-Франківськ">Івано-Франківськ</option>
+                                <option value="Remote">Віддалено</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Remote Filter -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Формат роботи</label>
+                            <select id="remoteFilter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="">Всі формати</option>
+                                <option value="true">Віддалено</option>
+                                <option value="false">В офісі</option>
+                                <option value="hybrid">Гібрид</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <button class="filter-btn bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm hover:bg-blue-200 transition" data-filter="all">
+                            Всі вакансії
+                        </button>
+                        <button class="filter-btn bg-gray-100 text-gray-700 px-4 py-2 rounded-full text-sm hover:bg-gray-200 transition" data-filter="manual">
+                            Manual QA
+                        </button>
+                        <button class="filter-btn bg-gray-100 text-gray-700 px-4 py-2 rounded-full text-sm hover:bg-gray-200 transition" data-filter="automation">
+                            Automation QA
+                        </button>
+                        <button class="filter-btn bg-gray-100 text-gray-700 px-4 py-2 rounded-full text-sm hover:bg-gray-200 transition" data-filter="junior">
+                            Junior
+                        </button>
+                        <button class="filter-btn bg-gray-100 text-gray-700 px-4 py-2 rounded-full text-sm hover:bg-gray-200 transition" data-filter="middle">
+                            Middle
+                        </button>
+                        <button class="filter-btn bg-gray-100 text-gray-700 px-4 py-2 rounded-full text-sm hover:bg-gray-200 transition" data-filter="senior">
+                            Senior
+                        </button>
+                        <button onclick="app.resetFilters()" class="bg-red-100 text-red-700 px-4 py-2 rounded-full text-sm hover:bg-red-200 transition">
+                            <i class="fas fa-times mr-1"></i>Скинути фільтри
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="jobsList" class="grid gap-6">
+                <!-- Jobs will be loaded here -->
+            </div>
+
+            <div id="loadingSpinner" class="hidden text-center py-8">
+                <i class="fas fa-spinner fa-spin text-4xl text-blue-600"></i>
+                <p class="mt-4 text-gray-600">Пошук вакансій...</p>
+            </div>
+        </section>
+
+        <!-- Sources Info Section -->
+        <section class="mt-12 bg-white rounded-lg shadow-md p-6">
+            <h3 class="text-xl font-bold mb-4">Джерела вакансій</h3>
+            <p class="text-gray-600 mb-4">Ми збираємо вакансії з найпопулярніших українських сайтів з пошуку роботи:</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-check-circle text-green-500"></i>
+                    <a href="https://jobs.dou.ua" target="_blank" class="text-blue-600 hover:text-blue-800 transition">Dou.ua</a>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-check-circle text-green-500"></i>
+                    <a href="https://djinni.co" target="_blank" class="text-blue-600 hover:text-blue-800 transition">Djinni.co</a>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-check-circle text-green-500"></i>
+                    <a href="https://robota.ua" target="_blank" class="text-blue-600 hover:text-blue-800 transition">Robota.ua</a>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-check-circle text-green-500"></i>
+                    <a href="https://work.ua" target="_blank" class="text-blue-600 hover:text-blue-800 transition">Work.ua</a>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-check-circle text-green-500"></i>
+                    <a href="https://jobs.ua" target="_blank" class="text-blue-600 hover:text-blue-800 transition">Jobs.ua</a>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-check-circle text-green-500"></i>
+                    <a href="https://linkedin.com" target="_blank" class="text-blue-600 hover:text-blue-800 transition">LinkedIn</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2026 QA Job Finder. Всі права захищені.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
